@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>View File</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" sizes="48x48" type="image/ico" href="/favicon.ico" />
+    <style>
+      body {
+        min-width: 100vh;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin: 0;
+        padding-top: 40px;
+        font-family: sans-serif;
+        text-align: center;
+        background-color: rgb(65, 122, 122);
+        color: azure;
+      }
+      h1 {
+        border: 4px solid rgb(44, 85, 85);
+        padding: 15px;
+        border-radius: 15px;
+        margin: auto;
+        width: 200px;
+        background-color: darkcyan;
+        box-shadow: 3px 3px 10px #1b1b1b;
+        margin-bottom: 20px;
+      }
+      #sent {
+        border: 4px solid rgb(44, 85, 85);
+        border-radius: 15px;
+        background-color: #1f5f5f;
+        padding: 20px;
+        font-weight: bold;
+        color: rgb(255, 255, 255);
+        margin-bottom: 30px;
+      }
+      input {
+        border: 4px solid rgb(44, 85, 85);
+        padding: 8px;
+        border-radius: 15px;
+        box-shadow: 1px 1px 6px #1b1b1b;
+        margin: auto;
+      }
+      #but {
+        background-color: darkcyan;
+        color: azure;
+      }
+      #but:hover {
+        background-color: rgb(44, 85, 85);
+        cursor: pointer;
+        box-shadow: 3px 3px 10px #1b1b1b;
+      }
+      .need {
+        text-decoration: solid;
+        font-style: oblique;
+        font-weight: 500;
+      }
+      #space {
+        border: 4px solid rgb(44, 85, 85);
+        border-radius: 15px;
+        padding: 8px;
+        padding-left: 17px;
+        padding-right: 12px;
+        width: 500px;
+        height: 500px;
+        margin-bottom: 20px;
+        background-color: #00000073;
+        overflow-y: auto;
+        text-align: left;
+        font-size: small;
+      }
+      .custom {
+        overflow: auto;
+        scrollbar-color: #0000009a rgb(44, 85, 85);
+        scrollbar-width: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="welcome-message">
+      <h1>File Viewer</h1>
+      <p id="sent">Enter the name of the File you want to View</p>
+
+      <input
+        id="exception"
+        style="margin-bottom: 10px"
+        type="text"
+        required
+      /><br />
+      <input id="but" type="button" onclick="getFileName()" value="Get File" />
+
+      <p>
+        <span style="font-weight: bold">Try</span> '<span class="need"
+          >example.txt</span
+        >' <span style="font-weight: bold">...</span>
+      </p>
+    </div>
+    <div id="space" class="custom">
+      <p id="leave"></p>
+    </div>
+  </body>
+  <script src="/file_view.js" type="application/javascript"></script>
+</html>
