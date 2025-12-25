@@ -1,0 +1,58 @@
+<html>
+  <head lang="en">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HTML Upload Success</title>
+    <link rel="icon" sizes="48x48" type="image/ico" href="/favicon.ico" />
+    <style>
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        font-family: sans-serif;
+        text-align: center;
+        padding-top: 40px;
+        background-color: rgb(65, 122, 122);
+        color: azure;
+      }
+    </style>
+    <meta
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+      name="viewport"
+    />
+  </head>
+  <body>
+    <center>
+      <header>
+        <h1>Upload Successful</h1>
+      </header>
+      <div>
+        <p>The upload was successful.</p>
+        <a id="backLink" class="button" href="/uploadFile">Back</a>
+      </div>
+    </center>
+    <script>
+      const urlParams = new URLSearchParams(window.location.search);
+
+      const taskType = urlParams.get("task");
+
+      let destinationUri = "/homepage";
+
+      if (taskType === "file_upload") {
+        destinationUri = "/uploadFile";
+      } else if (taskType === "firmware_update") {
+        destinationUri = "/update_firmware";
+      }
+
+      const linkElement = document.getElementById("backLink");
+      if (linkElement) {
+        linkElement.href = destinationUri;
+      }
+
+      const titleElement = document.querySelector("h1");
+      if (titleElement && taskType) {
+        titleElement.textContent = `${taskType.toUpperCase()} Successful!`;
+      }
+    </script>
+  </body>
+</html>

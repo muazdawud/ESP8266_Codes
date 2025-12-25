@@ -1,0 +1,42 @@
+#include<iostream>
+#include<vector>
+#include<algorithm>
+using namespace std;
+
+int gradingStudent(int);
+
+int main(){
+    int n;
+    cin >> n;
+    vector<int> num;
+    for(int i = 0; i < n; i++){
+        int a;
+        cin >> a;
+        num.push_back(a);
+    }
+    vector<int> result;
+    //gradingStudent(num);
+    for(int it : num){
+        int a;
+        a = gradingStudent(it);
+        result.push_back(a);
+    }
+    for(int i : result){
+        cout << i << endl;
+    }
+    
+    return 0;
+}
+int gradingStudent(int num){
+    int a = 0;
+    if(num > 37 && (num-2)%5 == 0){
+        a = num;
+    }else if(num > 37 && (num-2)%5 != 0){
+        int b = num/5;
+        b++;
+        a = b*5;
+    }else{
+        a = num;
+    }
+    return a;
+}
